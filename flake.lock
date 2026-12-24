@@ -1,0 +1,23 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1,
+        "narHash": "sha256-Aobz83bU5qu87r9asJAkFTpnAy3rRDNdBsHzkMM5xvk=",
+        "path": "/nix/store/dcvzpp2i4swicbnvdcdy9b1f8za82h2c-nixos-25.05pre-git/nixos",
+        "type": "path"
+      },
+      "original": {
+        "path": "/nix/store/dcvzpp2i4swicbnvdcdy9b1f8za82h2c-nixos-25.05pre-git/nixos",
+        "type": "path"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

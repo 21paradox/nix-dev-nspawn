@@ -1,0 +1,20 @@
+[Exec]
+Boot=yes
+PrivateUsers=no
+ResolvConf=bind-host
+Timezone=off
+
+[Files]
+Bind=__HOST_NIX_DIR__:/nix
+Bind=__HOME_DIR__:__HOME_DIR__
+Bind=__HOME_DIR__:/home/swz
+BindReadOnly=/mnt/nvme1/nix:/mnt/nvme1/nix
+BindReadOnly=/nix:/mnt/nvme1/host-nix/nix
+
+# Optional read-only host config mounts (uncomment if desired):
+# BindReadOnly=/home/swz/.gitconfig:/home/swz/.gitconfig
+# BindReadOnly=/home/swz/.ssh:/home/swz/.ssh
+
+[Network]
+Private=no
+VirtualEthernet=no
