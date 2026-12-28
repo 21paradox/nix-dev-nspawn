@@ -10,6 +10,8 @@ Bind=__HOME_DIR__:__HOME_DIR__
 Bind=__HOME_DIR__:/home/swz
 BindReadOnly=/mnt/nvme1/nix:/mnt/nvme1/nix
 BindReadOnly=/nix:/mnt/nvme1/host-nix/nix
+Bind=/dev/kvm
+__OPTIONAL_DEVICE_BINDS__
 
 # Optional read-only host config mounts (uncomment if desired):
 # BindReadOnly=/home/swz/.gitconfig:/home/swz/.gitconfig

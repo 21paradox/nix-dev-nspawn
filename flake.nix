@@ -7,15 +7,28 @@
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     # 或本地镜像地址。
     nixpkgs.url = "path:/nix/store/dcvzpp2i4swicbnvdcdy9b1f8za82h2c-nixos-25.05pre-git/nixos";
+    nixpkgsVNC.url = "https://github.com/NixOS/nixpkgs/archive/bce5fe2bb998488d8e7e7856315f90496723793c.tar.gz";
+    linyaps-flake.url = "path:/mnt/nvme1/swz/git/linyaps-flake";
   };
 
   outputs =
-    { self, nixpkgs, ... }@inputs:
+    {
+      self,
+      nixpkgs,
+      nixpkgsVNC,
+      linyaps-flake,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      pkgsVNC = nixpkgsVNC.legacyPackages.${system};
+    in
     {
       nixosConfigurations.dev = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
+        inherit system;
+        specialArgs = { inherit inputs pkgsVNC; };
         modules = [
+          linyaps-flake.nixosModules.linyaps
           ./configuration.nix
         ];
       };
